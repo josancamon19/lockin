@@ -1,0 +1,9 @@
+{
+  "hosting": {
+    "site": "lockin-mac",
+    "redirects": [
+      { "source": "/", "destination": "https://getlockedin.web.app/", "type": 301 },
+      { "source": "/:path*", "destination": "https://getlockedin.web.app/:path", "type": 301 }
+    ]
+  }
+}

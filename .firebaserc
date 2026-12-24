@@ -2,7 +2,7 @@
   "projects": { "default": "rusty-apps" },
   "targets": {
     "rusty-apps": {
-      "hosting": { "lockin": ["lockin-mac"] }
+      "hosting": { "lockin": ["getlockedin"] }
     }
   }
 }

@@ -1,6 +1,6 @@
 # Lockin
 
-[Get the CLI for Mac](https://lockin-mac.web.app/)
+[Try the interactive demo and install Lockin](https://getlockedin.web.app/)
 
 Focus blocker for macOS. Blocks distracting websites and apps so you can get work done.
 
@@ -40,7 +40,7 @@ Main Menu
 Requires **macOS** and **Python 3.11+**.
 
 ```bash
-pipx install lockin
+pipx install git+https://github.com/josancamon19/lockin
 ```
 
 ## Setup
