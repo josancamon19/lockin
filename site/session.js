@@ -42,13 +42,12 @@
     return el;
   }
 
-  function page(name, echo, heading, wide = false) {
+  function page(name, echo, heading) {
     step = name;
     view.setAttribute('aria-live', name === 'status' ? 'off' : 'polite');
     choices = new Map();
     view.replaceChildren();
     $('#command').textContent = echo;
-    $('.screen').classList.toggle('wide', wide);
     node('h3', heading);
     line.placeholder = 'Type a command or help';
     feedback.textContent = '';
@@ -100,7 +99,6 @@
   function start() {
     session = { profile, duration, end: Date.now() + duration * 1000 };
     status();
-    dance();
   }
 
   function status() {
@@ -130,7 +128,6 @@
       session = null;
       page('complete', 'lockin --status', 'Focus session complete!');
       choice('1', 'Start another', menu);
-      dance();
       if (touring) nextStep = setTimeout(() => { stopTour(); menu(); }, 2100);
     } else if (step === 'status') {
       $('.remaining').textContent = format(remaining) + ' left';
@@ -156,12 +153,12 @@
   }
 
   function help() {
-    page('help', 'help', 'Demo commands', true);
+    page('help', 'help', 'Demo commands');
     const commands = [
       ['lockin', 'Profiles or current timer'],
       ['lockin --status', 'Check the timer'],
       ['lockin --recap weekly', 'Sample report'],
-      ['dance', 'Change Claudia’s moves'],
+      ['demo', 'Replay the walkthrough'],
       ['reset', 'Clear the demo']
     ];
     for (const [name, hint] of commands) {
@@ -177,7 +174,6 @@
     session = profile = duration = null;
     history.length = historyIndex = 0;
     line.value = '';
-    dancer.dataset.move = '0';
     menu();
   }
 
@@ -189,6 +185,8 @@
     $('#echo').classList.remove('launch');
     $('.output').classList.remove('opening');
     $('.bar h2').textContent = 'Interactive demo';
+    $('#replay').textContent = 'Replay';
+    $('#replay').title = 'Play the CLI walkthrough';
     if (originalPlaceholder) line.placeholder = originalPlaceholder;
     originalPlaceholder = null;
     $('.choice.active')?.classList.remove('active');
@@ -198,9 +196,10 @@
   function walkthrough() {
     stopTour();
     reset();
-    setPaused(false);
     touring = true;
     $('.bar h2').textContent = 'CLI demo';
+    $('#replay').textContent = 'Take over';
+    $('#replay').title = 'Stop automatic typing and use the prompt';
     $('.output').classList.add('opening');
     $('#echo').classList.add('launch');
     const actions = ['1','10s','y'];
@@ -242,11 +241,7 @@
     },
     'help': help,
     'reset': reset,
-    'clear': menu,
-    'dance': () => {
-      if (step === 'help') menu();
-      dance(true);
-    }
+    'clear': menu
   };
 
   function run(raw) {
@@ -306,11 +301,16 @@
     if (!e.target.closest('button,input') && !window.getSelection().toString()) line.focus();
   });
   $('#reset').addEventListener('click', reset);
-  $('#replay').addEventListener('click', walkthrough);
+  $('#replay').addEventListener('click', () => {
+    if (touring) {
+      stopTour();
+      line.focus({preventScroll:true});
+    } else walkthrough();
+  });
   document.addEventListener('pointerdown', event => {
-    if (!event.target.closest('#motion')) stopTour();
+    if (!event.target.closest('#replay')) stopTour();
   }, true);
-  document.addEventListener('keydown', stopTour, true);
+  document.addEventListener('keydown', event => { if (event.target !== $('#replay')) stopTour(); }, true);
   line.addEventListener('focus', stopTour);
   line.addEventListener('input', stopTour);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopTour(); });
@@ -318,55 +318,20 @@
     button.addEventListener('click', () => run(button.dataset.run));
   });
 
-  // Keep a static frame available so pausing also stops the animated GIF.
-  const dancer = $('#claudia');
-  const sprite = $('.sprite img');
-  const frame = $('.sprite canvas');
-  const motion = $('#motion');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = reduced.matches;
-  function stillFrame() {
-    if (sprite.naturalWidth) frame.getContext('2d').drawImage(sprite, 0, 0);
-  }
-  sprite.addEventListener('load', stillFrame);
-  stillFrame();
-
-  function setPaused(value) {
-    if (value) stopTour();
-    paused = value;
-    document.body.classList.toggle('still', paused);
-    sprite.hidden = paused;
-    frame.hidden = !paused;
-    motion.title = paused ? 'Play animation' : 'Pause animation';
-    motion.setAttribute('aria-label', motion.title);
-    if (paused) dancer.querySelectorAll('.star').forEach(star => star.remove());
-  }
-  reduced.addEventListener('change', event => setPaused(event.matches));
-  motion.addEventListener('click', () => setPaused(!paused));
-
-  function dance(explicit = false) {
-    if (paused && !explicit) return;
-    if (paused) setPaused(false);
-    dancer.dataset.move = String((Number(dancer.dataset.move || 0) + 1) % 3);
-    if (typeof dancer.animate !== 'function') return;
-    dancer.querySelectorAll('.star').forEach(star => star.remove());
-    const size = dancer.clientWidth * .55;
-    for (let i = 0; i < 16; i++) {
-      const angle = i * Math.PI / 8;
-      const radius = size * (.7 + (i % 3) * .14);
-      const star = node('span', '', 'star', dancer);
-      const burst = star.animate([
-        { transform: 'translate(0,0)', opacity: 1 },
-        { transform: 'translate(' + Math.cos(angle)*radius + 'px,' + Math.sin(angle)*radius + 'px)', opacity: 0 }
-      ], {duration: 650 + 30 * i, easing: 'ease-out'});
-      burst.onfinish = () => star.remove();
-    }
-  }
-  dancer.addEventListener('click', () => dance(true));
-  setPaused(paused);
   menu();
   setInterval(tick, 1000);
-  if (!paused && !document.hidden) walkthrough();
+  // Wait for the CLI to be visible so the walkthrough does not run behind the app previews.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const terminal = $('.window');
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .5)) return;
+    observer.disconnect();
+    if (!reduced.matches && !document.hidden && !touring && !history.length && step === 'profiles' && !line.value && !terminal.contains(document.activeElement)) {
+      walkthrough();
+    }
+  }, {threshold: .5});
+  reduced.addEventListener('change', event => { if (event.matches) stopTour(); });
+  observer.observe(terminal);
 
   document.querySelectorAll('[data-open]').forEach(button => {
     button.addEventListener('click', () => {

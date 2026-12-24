@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09091a">
-  <title>Lockin — Focus from your terminal</title>
-  <meta name="description" content="Block distracting websites and apps on your Mac for a timed focus session. Try the interactive Lockin CLI demo and install the open-source tool.">
+  <title>Lockin for Mac and iPhone — App previews and CLI</title>
+  <meta name="description" content="Explore the Lockin Mac dashboard and iPhone app with sample activity. Try a timed focus session in the interactive terminal and install the open-source Mac CLI.">
   <link rel="canonical" href="https://getlockedin.web.app/">
   <link rel="icon" href="/lock.svg">
   <link rel="stylesheet" href="/style.css">
   <script src="/night.js" defer></script>
+  <script src="/gallery.js" defer></script>
   <script src="/session.js" defer></script>
 </head>
 <body>
@@ -17,81 +18,111 @@
   <header>
     <a class="brand" href="/" aria-label="Lockin home"><img src="/lock.svg" width="30" height="32" alt="">Lockin</a>
     <nav aria-label="Main">
-      <button data-open="guide" type="button">How it works</button>
+      <a href="#cli">CLI demo</a>
       <a href="https://github.com/josancamon19/lockin">
         <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.16c-3.25.7-3.93-1.37-3.93-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.73.09-.71.09-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.75.4-1.27.74-1.55-2.59-.3-5.3-1.3-5.3-5.74 0-1.27.45-2.31 1.2-3.12-.13-.3-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.2a11.4 11.4 0 0 1 5.83 0c2.22-1.51 3.2-1.2 3.2-1.2.63 1.6.24 2.78.11 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.17c0 .31.22.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub
       </a>
     </nav>
   </header>
   <main>
-    <h1>Focus from your terminal.</h1>
-    <p class="intro">Block distracting apps and websites on your Mac until the timer runs out.</p>
-    <button class="install" type="button" data-open="setup">
-      <svg viewBox="0 0 22 22" width="20" height="20" aria-hidden="true"><path d="m4 5 6 6-6 6M12 17h6" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Install Lockin
-    </button>
-    <section class="window" aria-label="Interactive Lockin CLI demo">
-      <div class="bar">
-        <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
-        <h2>Interactive demo</h2>
-        <div class="controls">
-          <button type="button" id="motion" aria-label="Pause animation" title="Pause animation">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="pause" d="M4 2h3v12H4zM10 2h3v12h-3z"/><path class="play" d="M4 1.5 14 8 4 14.5Z"/></svg>
-          </button>
-          <button type="button" id="reset" aria-label="Reset demo" title="Reset demo">
-            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3v5h5M3 8a7 7 0 1 1 .5 5"/></svg>
-          </button>
+    <section class="apps" aria-labelledby="headline">
+      <h1 id="headline">Lockin for Mac and iPhone</h1>
+      <p class="intro">See where your time goes on Mac. Set limits on distracting apps and sites on iPhone.</p>
+      <div class="switcher" role="group" aria-label="Choose app screenshots">
+        <button type="button" aria-pressed="true">Overview</button>
+        <button type="button" aria-pressed="false">Schedules</button>
+        <button type="button" aria-pressed="false">Activity</button>
+      </div>
+      <div class="devices">
+        <a class="mac preview" href="/screens/mac-overview.png" aria-label="Enlarge Mac screenshot">
+          <img width="1240" height="828" src="/screens/mac-overview.png" alt="Mac dashboard showing a sample day, a focus timeline and time spent by app">
+        </a>
+        <a class="phone preview" href="/screens/iphone-limits.png" aria-label="Enlarge iPhone screenshot">
+          <img width="1206" height="2622" src="/screens/iphone-limits.png" alt="iPhone limits showing daily opens left for Messages and WhatsApp">
+        </a>
+      </div>
+      <p class="caption" aria-live="polite">Sample activity. Select either screen to enlarge it.</p>
+      <div class="access">
+        <div>
+          <h2>Mac dashboard</h2>
+          <p>Review time by app, website and project. See how often you switch tasks and when you focus longest.</p>
+          <p class="availability">In development. <a href="#cli">Try the Mac CLI</a></p>
+        </div>
+        <div>
+          <h2>iPhone app</h2>
+          <p>Schedule blocks and choose how many times you can open an app each day.</p>
+          <p class="availability">Invite only. <a href="https://apps.apple.com/app/testflight/id899247664">Get TestFlight</a> to use your invitation.</p>
         </div>
       </div>
-      <div class="terminal">
-        <div class="screen">
-          <div class="output">
-            <div id="echo"><span aria-hidden="true">~</span> <b aria-hidden="true">$</b> <span id="command">lockin</span></div>
-            <div id="view" aria-live="polite" aria-atomic="true"></div>
-            <noscript>Turn on JavaScript to try the demo. Install with <code>pipx install git+https://github.com/josancamon19/lockin</code>.</noscript>
-          </div>
-          <div class="stage">
-            <button id="claudia" type="button" title="Try a new dance" aria-label="Change Claudia’s dance">
-              <svg class="glitter" viewBox="0 0 160 125" aria-hidden="true" fill="currentColor">
-                <path d="M24 28h3v6h6v3h-6v6h-3v-6h-6v-3h6zm106 44h3v4h4v3h-4v4h-3v-4h-4v-3h4z"/>
-                <path d="M120 10h3v6h5v3h-5v5h-3v-5h-6v-3h6zM15 86h3v3h-3zm30-80h3v3h-3zm102 46h3v3h-3z"/>
-              </svg>
-              <span class="floor" aria-hidden="true"></span>
-              <span class="sprite">
-                <img src="/claudia.gif" alt="Claudia dancing" width="92" height="108">
-                <canvas width="92" height="108" hidden aria-hidden="true"></canvas>
-              </span>
+    </section>
+    <section id="cli" aria-labelledby="cli-title">
+      <h2 id="cli-title">Focus from your terminal.</h2>
+      <p class="intro">Block apps and websites on your Mac until the timer runs out.</p>
+      <div class="cli-actions">
+        <button class="install" type="button" data-open="setup">
+          <svg viewBox="0 0 22 22" width="20" height="20" aria-hidden="true"><path d="m4 5 6 6-6 6M12 17h6" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Install the CLI
+        </button>
+        <button type="button" data-open="guide">How it works</button>
+      </div>
+      <section class="window" aria-label="Interactive Lockin CLI demo">
+        <div class="bar">
+          <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h2>Interactive demo</h2>
+          <div class="controls">
+            <button type="button" id="reset" aria-label="Reset demo" title="Reset demo">
+              <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3v5h5M3 8a7 7 0 1 1 .5 5"/></svg>
             </button>
           </div>
         </div>
-        <form id="prompt">
-          <label for="line" aria-label="Command or menu choice">❯</label>
-          <input id="line" name="command" aria-label="Command or menu choice" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="Type a number or command" maxlength="80" enterkeyhint="go">
-          <button type="submit" title="Run command" aria-label="Run command">
-            <svg viewBox="0 0 20 18" width="18" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2v9H3m5-5-5 5 5 5"/></svg>
-          </button>
-        </form>
-        <div id="feedback" role="status" aria-atomic="true"></div>
+        <div class="terminal">
+          <div class="screen">
+            <div class="output">
+              <div id="echo"><span aria-hidden="true">~</span> <b aria-hidden="true">$</b> <span id="command">lockin</span></div>
+              <div id="view" aria-live="polite" aria-atomic="true"></div>
+              <noscript>Turn on JavaScript to try the demo. Install with <code>pipx install git+https://github.com/josancamon19/lockin</code>.</noscript>
+            </div>
+          </div>
+          <form id="prompt">
+            <label for="line" aria-label="Command or menu choice">❯</label>
+            <input id="line" name="command" aria-label="Command or menu choice" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="Type a number or command" maxlength="80" enterkeyhint="go">
+            <button type="submit" title="Run command" aria-label="Run command">
+              <svg viewBox="0 0 20 18" width="18" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2v9H3m5-5-5 5 5 5"/></svg>
+            </button>
+          </form>
+          <div id="feedback" role="status" aria-atomic="true"></div>
+        </div>
+      </section>
+      <div class="shortcuts" role="group" aria-label="Try a demo command">
+        <span>Try</span>
+        <button type="button" data-run="lockin --status">lockin --status</button>
+        <button type="button" data-run="lockin --recap weekly">lockin --recap weekly</button>
+        <button type="button" data-run="help">help</button>
+        <button type="button" id="replay" title="Play the CLI walkthrough">Play demo</button>
       </div>
+      <p class="safety">Browser demo only. Your Mac stays unchanged.</p>
     </section>
-    <div class="shortcuts" role="group" aria-label="Try a demo command">
-      <span>Try</span>
-      <button type="button" data-run="lockin --status">lockin --status</button>
-      <button type="button" data-run="lockin --recap weekly">lockin --recap weekly</button>
-      <button type="button" data-run="dance">dance</button>
-      <button type="button" data-run="help">help</button>
-      <button type="button" id="replay" title="Play the CLI walkthrough">Replay</button>
-    </div>
-    <p class="safety">Browser demo only. Your Mac stays unchanged.</p>
   </main>
   <footer>
-    <a href="https://github.com/josancamon19/lockin">Source on GitHub</a>
+    <a href="https://github.com/josancamon19/lockin">CLI source on GitHub</a>
     <a href="https://github.com/josancamon19/lockin/blob/main/LICENSE">MIT license</a>
-    <a href="https://github.com/josancamon19/soundel">Claudia from Soundel</a>
   </footer>
+  <dialog id="zoom" aria-labelledby="photo-title">
+    <div class="viewer-bar">
+      <h2 id="photo-title">Lockin preview</h2>
+      <button type="button" id="scale" aria-pressed="false">Zoom in</button>
+      <button type="button" class="close" aria-label="Close screenshot">×</button>
+    </div>
+    <div class="enlarged"><img alt=""></div>
+    <div class="browse">
+      <button type="button" id="previous" aria-label="Previous screenshot">← Previous</button>
+      <a id="original" target="_blank" rel="noopener">Full size</a>
+      <button type="button" id="next" aria-label="Next screenshot">Next →</button>
+    </div>
+  </dialog>
   <dialog id="setup" aria-labelledby="install-title">
     <button type="button" class="close" aria-label="Close installation guide">×</button>
-    <h2 id="install-title">Install Lockin</h2>
+    <h2 id="install-title">Install the Lockin CLI</h2>
     <p>On macOS, you’ll need Python 3.11 or later, Git and <a href="https://pipx.pypa.io/stable/installation/">pipx</a>.</p>
     <p>Run this command in Terminal.</p>
     <div class="command"><code>pipx install git+https://github.com/josancamon19/lockin</code><button type="button" id="copy" aria-live="polite">Copy</button></div>
@@ -100,7 +131,7 @@
   </dialog>
   <dialog id="guide" aria-labelledby="guide-title">
     <button type="button" class="close" aria-label="Close guide">×</button>
-    <h2 id="guide-title">How Lockin works</h2>
+    <h2 id="guide-title">How the CLI works</h2>
     <h3>Choose what to block</h3>
     <p>Group apps and sites into profiles. You can start with built-in categories like social media and add individual sites or apps.</p>
     <h3>Set the timer</h3>
@@ -108,7 +139,7 @@
     <h3>Check your progress</h3>
     <p>Run <code>lockin --status</code> to see time remaining. The menu bar tracker stores app usage and browser URLs locally. Screenshots are optional. <a href="https://github.com/josancamon19/lockin#activity-tracking">Read about tracking</a>.</p>
     <p>The browser demo uses example profiles and activity. Refresh or use the reset button to start over.</p>
-    <button type="button" class="install" data-open="setup">Install Lockin</button>
+    <button type="button" class="install" data-open="setup">Install the Lockin CLI</button>
   </dialog>
 </body>
 </html>

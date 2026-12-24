@@ -2,16 +2,17 @@
 (() => {
   const canvas = document.getElementById('night');
   const ctx = canvas.getContext('2d', {alpha:false});
-  const windowBox = document.querySelector('.window');
+  const windowBox = document.querySelector('.devices');
   let last = '';
   function paint() {
     const width = document.body.clientWidth;
-    const height = document.body.clientHeight;
+    const height = windowBox.offsetTop + windowBox.offsetHeight + 165;
+    canvas.style.height = height + 'px';
     const pixel = Math.max(2, Math.round(width / 550));
     const w = Math.ceil(width / pixel);
     const h = Math.ceil(height / pixel);
     const mobile = width < 965;
-    const horizon = Math.round((windowBox.offsetTop + (mobile ? 36 : 246)) / pixel);
+    const horizon = Math.round((windowBox.offsetTop + (mobile ? Math.min(55, windowBox.offsetHeight * .24) : windowBox.offsetHeight * .55)) / pixel);
     const key = [w, h, horizon].join('-');
     if (last === key) return;
     last = key;
@@ -32,11 +33,11 @@
       colors.forEach(([at, color]) => gradient.addColorStop(at, color));
       rect(0, top, w, bottom - top, gradient);
     }
-    const moonX = Math.round(w * (mobile ? .88 : .84));
-    const install = document.querySelector('main .install');
-    const moonY = Math.round((mobile ? install.offsetTop + 6 : windowBox.offsetTop * .60) / pixel);
-    const radius = mobile ? 8 : 11;
-    const land = mobile ? 64 : Math.min(132, Math.round(horizon * .51));
+    const moonX = Math.round(w * (mobile ? .92 : .86));
+    const switcher = document.querySelector('.switcher');
+    const moonY = Math.round((mobile ? switcher.offsetTop - 7 : windowBox.offsetTop * .60) / pixel);
+    const radius = width < 430 ? 6 : mobile ? 8 : 11;
+    const land = mobile ? 56 : Math.min(132, Math.round(horizon * .51));
     fade(0,horizon,[
       [0,'#09091a'], [.34,'#100f29'], [.54,'#1d1743'], [.70, mobile ? '#251b48' : '#392564'],
       [.85,'#684595'], [.95,'#b567a5'], [1,'#ffad9f']
@@ -45,9 +46,9 @@
       const x=int(w), y=int(horizon*.88);
       const edge = Math.abs(x/w-.5);
       if (y*pixel < 72) continue;
-      if (edge < (mobile ? .395 : .30) && y*pixel < install.offsetTop) continue;
+      if (edge < (mobile ? .395 : .30) && y*pixel < switcher.offsetTop) continue;
       if (Math.hypot(x-moonX,y-moonY) < radius * 1.5) continue;
-      if (mobile && y*pixel < install.offsetTop && x > .085*w && x < .915*w) continue;
+      if (mobile && y*pixel < switcher.offsetTop && x > .085*w && x < .915*w) continue;
       const color = ['#565288','#504576','#423966','#6f679e','#aaa1de','#d1c3fa'][int(6)];
       rect(x, y, 1, 1, color);
       if (edge > .3 && random() < .055) {
