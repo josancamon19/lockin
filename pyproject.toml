@@ -1,5 +1,6 @@
 [project]
 name = "lockin"
+license = "MIT"
 version = "0.6.0"
 description = "CLI focus blocker for macOS — block distracting websites and apps"
 readme = "README.md"

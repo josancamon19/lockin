@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lockin · Focus sessions for the Mac terminal</title>
+  <meta name="description" content="Use Lockin to block distracting websites and apps for a timed session on your Mac. Plan a session and install the open-source CLI.">
+  <link rel="icon" href="/lock.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/session.js" defer></script>
+</head>
+<body>
+  <nav>
+    <span><img src="/lock.svg" width="34" height="34" alt=""> macOS CLI</span>
+    <a href="https://github.com/josancamon19/lockin">GitHub ↗</a>
+  </nav>
+  <main>
+    <div class="hero">
+      <header>
+        <h1>Lockin</h1>
+        <p>Block distracting websites and apps for a stretch of focused work. Start a session from your Mac’s terminal.</p>
+        <a class="install" href="#install">Install Lockin <span aria-hidden="true">↓</span></a>
+      </header>
+      <section class="preview" aria-label="Plan a session">
+        <div class="dial">
+          <svg viewBox="0 0 260 260" aria-hidden="true">
+            <circle class="track" cx="130" cy="130" r="119"/>
+            <circle id="arc" cx="130" cy="130" r="119" pathLength="120" stroke-dasharray="45 120" transform="rotate(-90 130 130)"/>
+            <circle class="ticks" cx="130" cy="130" r="101" pathLength="360" stroke-dasharray=".7 5.3"/>
+            <circle class="ticks major" cx="130" cy="130" r="98" pathLength="360" stroke-dasharray="1 29"/>
+          </svg>
+          <div class="display">
+            <h2>Session preview</h2>
+            <output id="minutes">45</output>
+            <span>minutes</span>
+          </div>
+        </div>
+        <div class="options" role="group" aria-label="Preview a duration" hidden>
+          <button type="button" value="25" aria-pressed="false">25 min</button>
+          <button type="button" value="45" aria-pressed="true">45 min</button>
+          <button type="button" value="90" aria-pressed="false">90 min</button>
+        </div>
+        <p id="end" aria-live="polite">The preview leaves your Mac unchanged.</p>
+      </section>
+    </div>
+    <section id="install">
+      <h2>Get the CLI</h2>
+      <p>You’ll need macOS, Python 3.11 or later, Git and <a href="https://pipx.pypa.io/stable/installation/">pipx</a>.</p>
+      <div class="command"><code>pipx install git+https://github.com/josancamon19/lockin</code><button type="button" id="copy" aria-live="polite" hidden>Copy</button></div>
+      <p>Run <code>lockin</code> to open the menu. Choose <strong>Manage Profiles</strong> to pick the sites and apps you want to block. Then choose <strong>Start a Focus Session</strong> and set a duration.</p>
+      <p class="note"><strong>Save your work first.</strong> Lockin closes blocked apps and needs administrator access to change site blocking. Once you start a session, you can’t end it early.</p>
+      <dl>
+        <div><dt><code>lockin --status</code></dt><dd>Check the current session.</dd></div>
+        <div><dt><code>lockin --recap weekly</code></dt><dd>Review the past week’s activity.</dd></div>
+      </dl>
+      <p>The menu bar tracker records app use and browser URLs locally. Screenshot capture is optional. <a href="https://github.com/josancamon19/lockin#activity-tracking">Read about tracking</a>.</p>
+    </section>
+  </main>
+  <footer><a href="https://github.com/josancamon19/lockin">Source on GitHub</a> · <a href="https://github.com/josancamon19/lockin/blob/main/LICENSE">MIT license</a></footer>
+</body>
+</html>

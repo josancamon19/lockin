@@ -1,5 +1,7 @@
 # Lockin
 
+[Get the CLI for Mac](https://lockin-mac.web.app/)
+
 Focus blocker for macOS. Blocks distracting websites and apps so you can get work done.
 
 ```
@@ -102,4 +104,4 @@ View your data anytime with `lockin --recap` or through the interactive menu.
 
 ## License
 
-MIT
+[MIT](LICENSE)

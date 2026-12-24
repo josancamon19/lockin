@@ -1,0 +1,80 @@
+:root {
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  color: #202523;
+  background: #f7f6f0;
+  --muted: #505957;
+  --rule: #d6d6cc;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+* { box-sizing: border-box }
+body { max-width: 1100px; margin: auto; padding: 0 clamp(20px, 5vw, 66px) }
+a { color: inherit; text-underline-offset: .2em }
+a:hover { color: #b23204 }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation }
+:focus-visible { outline: 3px solid #bc3e0d; outline-offset: 4px }
+nav, footer { color: var(--muted); font-size: 15px }
+nav, nav span { display: flex; align-items: center; gap: 12px }
+nav { justify-content: space-between; padding: 28px 0; border-bottom: 1px solid var(--rule) }
+nav span { font: 600 13px var(--mono); letter-spacing: .02em }
+nav a { text-decoration: none; font-weight: 600 }
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5%; align-items: center; padding: 60px 0; border-bottom: 1px solid var(--rule) }
+h1, h2, p { margin: 0 }
+h1 { font-size: clamp(84px, 10vw, 132px); letter-spacing: -.038em; line-height: 1; margin-left: -.055em }
+header p { max-width: 410px; margin: 24px 0 32px; font-size: clamp(20px, 2.1vw, 25px); letter-spacing: -.027em; line-height: 1.38; color: var(--muted); text-wrap: pretty }
+.install { display: inline-flex; align-items: center; gap: 26px; background: #202523; color: white; padding: 13px 21px; font-weight: 600; border-radius: 12px; text-decoration: none }
+.install span { font-size: 23px; line-height: 1; color: #ff8355 }
+.install:hover { background: #39403d; color: white }
+.preview { text-align: center }
+.dial {
+  display: grid;
+  width: min(100%, 304px);
+  margin: auto;
+  border-radius: 50%;
+  background: linear-gradient(147deg,#414946,#171a19 77%);
+  box-shadow: 0 18px 22px -13px #0f15134d, 0 8px 12px -7px #0f151357, inset 0 2px 2px #ffffff45, inset 0 -3px 2px #080908;
+}
+.dial svg, .display { grid-area: 1/1; width: 100%; align-self: center }
+circle { fill: none; stroke-width: 6 }
+.track { stroke: #545d59 }
+#arc { stroke: #ff7544; stroke-linecap: round }
+.ticks { stroke: #a8afa9 }
+.major { stroke: #f6f6e9; stroke-width: 12 }
+.display { color: #dcddd3; font: 13px/1.25 var(--mono) }
+.display h2 { font-size: 11px; font-weight: 500; letter-spacing: .075em; text-transform: uppercase }
+output { display: block; font: 540 clamp(72px, 8vw, 96px)/1.05 -apple-system, BlinkMacSystemFont, sans-serif; color: #fffdf6; letter-spacing: -.025em; font-variant-numeric: tabular-nums; margin-right: .025em }
+.options { background: #e8e8df; width: fit-content; padding: 4px; margin: 28px auto 12px; border-radius: 13px }
+.options button { border: 0; padding: 10px 13px; border-radius: 10px; background: transparent; font: 600 14px/1.35 var(--mono) }
+.options button:hover { background: #f4f4ed }
+.options [aria-pressed="true"] { background: white; box-shadow: 0 1px 4px #32423826 }
+#end { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums }
+#install { max-width: 680px; margin: auto; padding: 56px 0 44px }
+#install h2 { font-size: 36px; line-height: 1.1; letter-spacing: -.045em }
+#install p { margin: 16px 0; color: var(--muted) }
+code { font: .88em/1.5 var(--mono); overflow-wrap: anywhere; color: #202523 }
+strong { color: #202523 }
+.command { display: flex; gap: 12px; align-items: center; justify-content: space-between; background: #242a27; padding: 14px 16px 14px 21px; margin: 20px 0 26px; border-radius: 14px }
+.command code { color: #fffdf6 }
+#copy { font-size: 14px; font-weight: 600; border-radius: 8px; padding: 8px 14px; background: #414945; border: 0; color: white; white-space: nowrap }
+#copy:hover { background: #56605b }
+.note { border-left: 3px solid #eb6737; padding-left: 16px }
+dl { margin: 30px 0; border-top: 1px solid var(--rule) }
+dl div { display: flex; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--rule) }
+dt { width: 44% }
+dd { color: var(--muted); margin: 0 }
+footer { text-align: center; padding: 26px 0; border-top: 1px solid var(--rule) }
+footer a { margin: 0 6px; white-space: nowrap }
+@media (max-width: 730px) {
+  nav { padding: 18px 0 }
+  .hero { grid-template-columns: 1fr; gap: 36px; text-align: center; padding: 36px 0 }
+  header p { margin: 16px auto 22px; text-wrap: balance }
+  .dial { max-width: 245px }
+  .options { margin: 22px auto 10px }
+  .options button { padding: 10px }
+  #install { padding: 38px 0 }
+  dl div { display: block }
+  dt { width: auto }
+  .command { padding: 12px; gap: 8px }
+  .command code { font-size: 13px }
+  .display h2 { font-size: 10px }
+  #copy { padding: 10px }
+}
